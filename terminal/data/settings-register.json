@@ -802,7 +802,7 @@
     "docs/DETAILS.md:1500",
     "docs/DETAILS.md:1505",
     "docs/DETAILS.md:1734",
-    "docs/NVIDIA_V100.md:69",
+    "docs/NVIDIA_V100.md:75",
     "docs/OLDER_GPUS.md:260"
    ],
    "first_commit": "4058aa782b",
@@ -1610,9 +1610,9 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69",
-    "docs/NVIDIA_V100.md:87",
-    "docs/NVIDIA_V100.md:159"
+    "docs/NVIDIA_V100.md:75",
+    "docs/NVIDIA_V100.md:93",
+    "docs/NVIDIA_V100.md:165"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -2189,7 +2189,7 @@
     "docs/DETAILS.md:1501",
     "docs/DETAILS.md:1724",
     "docs/NVIDIA_V100.md:50",
-    "docs/NVIDIA_V100.md:69",
+    "docs/NVIDIA_V100.md:75",
     "docs/OLDER_GPUS.md:150"
    ],
    "first_commit": "4058aa782b",
@@ -4557,7 +4557,7 @@
     "docs/DETAILS.md:1499",
     "docs/DETAILS.md:1500",
     "docs/DETAILS.md:1643",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -5387,7 +5387,7 @@
     "docs/MMVQ_IL_TABLE.md:18",
     "docs/MMVQ_IL_TABLE.md:19",
     "docs/MULTI_GPU.md:233",
-    "docs/NVIDIA_V100.md:67",
+    "docs/NVIDIA_V100.md:73",
     "docs/release-notes-0.2.7.md:20",
     "docs/release-notes-0.2.7.md:21",
     "docs/release-notes-0.2.7.md:33",
@@ -10006,8 +10006,8 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1501",
-    "docs/NVIDIA_V100.md:84",
-    "docs/NVIDIA_V100.md:162",
+    "docs/NVIDIA_V100.md:90",
+    "docs/NVIDIA_V100.md:168",
     "docs/OLDER_GPUS.md:151"
    ],
    "first_commit": "4058aa782b",
@@ -10204,7 +10204,7 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/GDN_CONTRACT.md:71",
-    "docs/NVIDIA_V100.md:91",
+    "docs/NVIDIA_V100.md:97",
     "docs/bench-results/2026-10-02-gdn-chunk/RESULTS.md:26"
    ],
    "first_commit": "4058aa782b",
@@ -10969,8 +10969,8 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/GDN_CONTRACT.md:71",
-    "docs/NVIDIA_V100.md:91",
-    "docs/NVIDIA_V100.md:161"
+    "docs/NVIDIA_V100.md:97",
+    "docs/NVIDIA_V100.md:167"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -11055,8 +11055,8 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69",
-    "docs/NVIDIA_V100.md:71",
+    "docs/NVIDIA_V100.md:75",
+    "docs/NVIDIA_V100.md:77",
     "docs/RADEON_780M.md:87",
     "docs/STRIX_HALO.md:117"
    ],
@@ -12628,9 +12628,9 @@
    "doc_mentions": [
     "docs/DETAILS.md:1500",
     "docs/DETAILS.md:1507",
-    "docs/NVIDIA_V100.md:69",
-    "docs/NVIDIA_V100.md:88",
-    "docs/NVIDIA_V100.md:159"
+    "docs/NVIDIA_V100.md:75",
+    "docs/NVIDIA_V100.md:94",
+    "docs/NVIDIA_V100.md:165"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -12792,7 +12792,7 @@
    "doc_mentions": [
     "docs/DETAILS.md:1500",
     "docs/NVIDIA_V100.md:51",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "534802c8dc",
    "first_date": "2026-11-22",
@@ -12888,7 +12888,7 @@
    "doc_mentions": [
     "docs/DETAILS.md:1500",
     "docs/NVIDIA_V100.md:51",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "534802c8dc",
    "first_date": "2026-11-22",
@@ -12932,7 +12932,7 @@
    "doc_mentions": [
     "docs/DETAILS.md:1500",
     "docs/NVIDIA_V100.md:51",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "534802c8dc",
    "first_date": "2026-11-22",
@@ -13412,7 +13412,7 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:89"
+    "docs/NVIDIA_V100.md:95"
    ],
    "first_commit": "53f59c0640",
    "first_date": "2026-11-22",
@@ -16787,7 +16787,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_runner.cuh",
-     "line": 5566,
+     "line": 5573,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -18044,6 +18044,41 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_INK_DMOE",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
+     "line": 5202,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/NVIDIA_V100.md:61"
+   ],
+   "first_commit": "9ebb984f12",
+   "first_date": "2026-11-29",
+   "since": null,
+   "last_commit": "9ebb984f12",
+   "last_date": "2026-11-29",
+   "status": "rollback",
+   "owner": "inkling2/cuda",
+   "note": "strata-inkling CUDA sm_70 / sm_75: decode and verify windows (fewer than 24 tokens) run the SF4 / MX8 experts with k_ink_moe_gu_dec_h / k_ink_moe_dn_dec_h (integer weight decode, FP16 activations made once, conflict-free shared reads); bit-identical to k_ink_moe_gu_sf4_mx8 / k_ink_moe_dn_sf4_mx8; on by default on sm_70 and sm_75 only; =0 keeps the old kernels; A/B and rollback switch.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_INK_DRAFTER",
    "backends": [
     "cuda-hip",
@@ -18176,7 +18211,7 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:128"
+    "docs/NVIDIA_V100.md:134"
    ],
    "first_commit": "7d1ae1e5d6",
    "first_date": "2026-11-23",
@@ -18252,6 +18287,76 @@
    "status": "rollback",
    "owner": "backends/hip",
    "note": "Inkling HIP engine. Unset (default): while a DSpark verify window runs, every linear layer, the attention, the router and the MoE use the kernels whose row m is the value the one-token step gives, so the drafter cannot change greedy output. =0: the old batch-size dependent kernels (speed A/B only). #6671.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_INK_GEMV_MLP",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/inkling2/cuda/ink_kernels.cuh",
+     "line": 1578,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/NVIDIA_V100.md:63"
+   ],
+   "first_commit": "1ccb292049",
+   "first_date": "2026-11-29",
+   "since": null,
+   "last_commit": "1ccb292049",
+   "last_date": "2026-11-29",
+   "status": "rollback",
+   "owner": "inkling2/cuda",
+   "note": "strata-inkling CUDA sm_70: the FP16 verify projections (2-4 tokens) run k_ink_gemv_multi_bf16_mlp (each lane's weight words loaded before the X copy); bit-identical to k_ink_gemv_multi_bf16; on by default on sm_70 only; =0 keeps k_ink_gemv_multi_bf16; A/B and rollback switch.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_INK_GEMV_PS",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/inkling2/cuda/ink_kernels.cuh",
+     "line": 1731,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/NVIDIA_V100.md:63"
+   ],
+   "first_commit": "8bcf286706",
+   "first_date": "2026-11-29",
+   "since": null,
+   "last_commit": "8bcf286706",
+   "last_date": "2026-11-29",
+   "status": "rollback",
+   "owner": "inkling2/cuda",
+   "note": "strata-inkling CUDA sm_70: the FP16 verify projections (2-3 tokens) run the persistent k_ink_gemv_multi_bf16_ps (X staged once per CTA) after a start-up check that it reproduces k_ink_gemv_multi_bf16_mlp bit for bit; on by default on sm_70 only; =0 keeps the mlp kernel; A/B and rollback switch.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -18348,7 +18453,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4808,
+     "line": 5274,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -18381,7 +18486,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4831,
+     "line": 5297,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -18414,15 +18519,15 @@
    ],
    "reads": [
     {
-     "file": "engine/src/inkling2/cuda/ink_runner.cuh",
-     "line": 2878,
-     "backend": "cuda-hip",
-     "fn": "getenv"
-    },
-    {
      "file": "engine/src/inkling2/hip/ink_hip_backend.hip.cpp",
      "line": 931,
      "backend": "hip",
+     "fn": "getenv"
+    },
+    {
+     "file": "engine/src/inkling2/cuda/ink_runner.cuh",
+     "line": 2879,
+     "backend": "cuda-hip",
      "fn": "getenv"
     }
    ],
@@ -18454,7 +18559,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_runner.cuh",
-     "line": 2881,
+     "line": 2882,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -18718,7 +18823,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4815,
+     "line": 5281,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -18751,7 +18856,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4817,
+     "line": 5283,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -18784,7 +18889,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4819,
+     "line": 5285,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -18817,7 +18922,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4818,
+     "line": 5284,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -19358,7 +19463,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4732,
+     "line": 5180,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -19760,7 +19865,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4648,
+     "line": 5096,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -19959,7 +20064,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4813,
+     "line": 5279,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -20840,6 +20945,41 @@
    "status": "rollback",
    "owner": "inkling2/cuda",
    "note": "Old name of STRATA_INK_SM120_EXACT (RTX 5090 hand-over); the new name wins.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
+   "name": "STRATA_INK_SCREEN_H",
+   "backends": [
+    "cuda-hip"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/inkling2/cuda/ink_runner.cuh",
+     "line": 7075,
+     "backend": "cuda-hip",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": "on",
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [
+    "docs/NVIDIA_V100.md:62"
+   ],
+   "first_commit": "bb2c46be76",
+   "first_date": "2026-11-29",
+   "since": null,
+   "last_commit": "bb2c46be76",
+   "last_date": "2026-11-29",
+   "status": "rollback",
+   "owner": "inkling2/cuda",
+   "note": "strata-inkling CUDA sm_70: the LM-head INT8 screen (1-4 rows) runs k_ink_screen_pass1_multiM_h (h staged once per persistent CTA, conflict-free shared reads); bit-identical to k_ink_screen_pass1_multiM; on by default on sm_70 only; =0 keeps the old kernel; A/B and rollback switch.",
    "retire_after": "",
    "retired_in": ""
   },
@@ -23448,7 +23588,7 @@
    "reads": [
     {
      "file": "engine/src/inkling2/cuda/ink_moe_cuda.cuh",
-     "line": 4687,
+     "line": 5135,
      "backend": "cuda-hip",
      "fn": "getenv"
     }
@@ -26668,7 +26808,7 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69",
+    "docs/NVIDIA_V100.md:75",
     "docs/RADEON_780M.md:87",
     "docs/STRIX_HALO.md:116"
    ],
@@ -32852,7 +32992,7 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -33323,7 +33463,7 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:83"
+    "docs/NVIDIA_V100.md:89"
    ],
    "first_commit": "ad4c565e86",
    "first_date": "2026-11-22",
@@ -34023,7 +34163,7 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:99"
+    "docs/NVIDIA_V100.md:105"
    ],
    "first_commit": "5b1725f0ab",
    "first_date": "2026-11-19",
@@ -35176,8 +35316,8 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:82",
-    "docs/NVIDIA_V100.md:105"
+    "docs/NVIDIA_V100.md:88",
+    "docs/NVIDIA_V100.md:111"
    ],
    "first_commit": "534802c8dc",
    "first_date": "2026-11-22",
@@ -37863,7 +38003,7 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:99"
+    "docs/NVIDIA_V100.md:105"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -38462,11 +38602,11 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/NVIDIA_V100.md:39",
-    "docs/NVIDIA_V100.md:85",
-    "docs/NVIDIA_V100.md:99",
-    "docs/NVIDIA_V100.md:103",
-    "docs/NVIDIA_V100.md:107",
-    "docs/NVIDIA_V100.md:157",
+    "docs/NVIDIA_V100.md:91",
+    "docs/NVIDIA_V100.md:105",
+    "docs/NVIDIA_V100.md:109",
+    "docs/NVIDIA_V100.md:113",
+    "docs/NVIDIA_V100.md:163",
     "docs/bench-results/2026-10-07-v100-prompt-experts/README.md:9",
     "docs/bench-results/2026-10-07-v100-prompt-experts/README.md:10",
     "docs/bench-results/2026-10-07-v100-prompt-experts/README.md:21"
@@ -38504,8 +38644,8 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:86",
-    "docs/NVIDIA_V100.md:158"
+    "docs/NVIDIA_V100.md:92",
+    "docs/NVIDIA_V100.md:164"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -43795,7 +43935,7 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/NVIDIA_V100.md:43",
-    "docs/NVIDIA_V100.md:140",
+    "docs/NVIDIA_V100.md:146",
     "docs/OLDER_GPUS.md:142",
     "docs/bench-results/2026-10-03-v100-prompt-attn/README.md:5",
     "docs/bench-results/2026-10-03-v100-prompt-attn/README.md:102"
@@ -45423,7 +45563,7 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "e6efa2b169",
    "first_date": "2026-11-19",
@@ -45458,8 +45598,8 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:90",
-    "docs/NVIDIA_V100.md:160"
+    "docs/NVIDIA_V100.md:96",
+    "docs/NVIDIA_V100.md:166"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -45495,8 +45635,8 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/NVIDIA_V100.md:50",
-    "docs/NVIDIA_V100.md:81",
-    "docs/NVIDIA_V100.md:105"
+    "docs/NVIDIA_V100.md:87",
+    "docs/NVIDIA_V100.md:111"
    ],
    "first_commit": "534802c8dc",
    "first_date": "2026-11-22",
@@ -45531,7 +45671,7 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:81"
+    "docs/NVIDIA_V100.md:87"
    ],
    "first_commit": "534802c8dc",
    "first_date": "2026-11-22",
@@ -45732,7 +45872,7 @@
    "launch_sets": [],
    "launch_reads": [],
    "doc_mentions": [
-    "docs/NVIDIA_V100.md:92"
+    "docs/NVIDIA_V100.md:98"
    ],
    "first_commit": "53f59c0640",
    "first_date": "2026-11-22",
@@ -48154,7 +48294,7 @@
     "docs/NVFP4.md:72",
     "docs/NVFP4.md:258",
     "docs/NVFP4.md:265",
-    "docs/NVIDIA_V100.md:99",
+    "docs/NVIDIA_V100.md:105",
     "docs/OLDER_GPUS.md:268",
     "docs/QUANTS.md:156",
     "docs/QUANTS.md:163",
@@ -48501,7 +48641,7 @@
    "doc_mentions": [
     "docs/DETAILS.md:1354",
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -48631,7 +48771,7 @@
     "docs/AMD_HIP.md:353",
     "docs/DETAILS.md:1356",
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69",
+    "docs/NVIDIA_V100.md:75",
     "docs/bench-results/2026-10-11-gfx1100-qsa-scores/README.md:15",
     "docs/bench-results/2026-10-11-gfx1100-qsa-scores/README.md:62",
     "docs/bench-results/2026-10-11-gfx1100-qsa-scores/README.md:198"
@@ -48831,7 +48971,7 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69",
+    "docs/NVIDIA_V100.md:75",
     "docs/OLDER_GPUS.md:184",
     "docs/release-notes-0.2.7.md:53"
    ],
@@ -49554,7 +49694,7 @@
     "docs/AMD_HIP.md:289",
     "docs/AMD_HIP.md:292",
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69",
+    "docs/NVIDIA_V100.md:75",
     "docs/RADEON_780M.md:87",
     "docs/STRIX_HALO.md:118",
     "docs/STRIX_HALO.md:231",
@@ -49658,7 +49798,7 @@
     "docs/DETAILS.md:1502",
     "docs/DETAILS.md:1724",
     "docs/DGX_SPARK_LINUX.md:116",
-    "docs/NVIDIA_V100.md:69",
+    "docs/NVIDIA_V100.md:75",
     "docs/OLDER_GPUS.md:150"
    ],
    "first_commit": "4058aa782b",
@@ -50242,7 +50382,7 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:67"
+    "docs/NVIDIA_V100.md:73"
    ],
    "first_commit": "534802c8dc",
    "first_date": "2026-11-22",
@@ -50300,8 +50440,8 @@
     "docs/DETAILS.md:1500",
     "docs/NVIDIA_V100.md:49",
     "docs/NVIDIA_V100.md:50",
-    "docs/NVIDIA_V100.md:69",
-    "docs/NVIDIA_V100.md:156",
+    "docs/NVIDIA_V100.md:75",
+    "docs/NVIDIA_V100.md:162",
     "docs/bench-results/COMMUNITY.md:109",
     "docs/bench-results/2026-10-08-community-v100-sm70-table/README.md:4",
     "docs/bench-results/2026-10-08-community-v100-sm70-table/README.md:42",
@@ -50443,7 +50583,7 @@
    "doc_mentions": [
     "docs/DETAILS.md:1500",
     "docs/DGX_SPARK_LINUX.md:125",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -55513,7 +55653,7 @@
    "doc_mentions": [
     "docs/DETAILS.md:1355",
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69"
+    "docs/NVIDIA_V100.md:75"
    ],
    "first_commit": "4058aa782b",
    "first_date": "2026-11-17",
@@ -56128,8 +56268,8 @@
    "launch_reads": [],
    "doc_mentions": [
     "docs/DETAILS.md:1500",
-    "docs/NVIDIA_V100.md:69",
-    "docs/NVIDIA_V100.md:92",
+    "docs/NVIDIA_V100.md:75",
+    "docs/NVIDIA_V100.md:98",
     "docs/RADEON_780M.md:87",
     "docs/STRIX_HALO.md:116"
    ],
