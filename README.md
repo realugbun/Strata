@@ -1,3 +1,127 @@
+# Strata with faster Inkling kernels for Volta and Turing
+
+This is a fork of [Niko1221/Strata](https://github.com/Niko1221/Strata). It adds CUDA kernels to the Inkling 2 Mini engine
+(`strata-inkling`) for the Tesla V100 / Titan V (sm_70) and the Tesla T4 / RTX 20 series (sm_75). The outputs are bit-identical to
+Strata main, and they are faster:
+
+- **Prompt reading (prefill): up to +28%** on a V100 (2,094 -> 2,685 tok/s at 2K tokens; +13% at 128K). T4: +22% at 8K.
+- **Decode: +10 to 15%** on a V100 without a drafter, **+12 to 34%** with the DFlash 2 drafter (90 -> 120 tok/s at 512 tokens).
+
+![Inkling 2 Mini on Strata, V100: prefill and decode, ours vs main](docs/volta/strata-volta-v100.png)
+
+The kernels are proposed upstream: issue [#7516](https://github.com/Niko1221/Strata/issues/7516), PRs
+[#7517](https://github.com/Niko1221/Strata/pull/7517) (prefill) and [#7518](https://github.com/Niko1221/Strata/pull/7518) (decode).
+If they are merged, a normal Strata update gives you all of this and you can ignore this fork.
+
+**Branches:** `volta` (this page) = `volta-decode` + this README. `volta-decode` holds both PRs, `volta-prefill-moe` the first one.
+All are on Strata main `8db8753`.
+
+## What changes
+
+| Kernel | Used on | Speeds up | Switch back to main's kernel |
+| --- | --- | --- | --- |
+| `k_ink_moe_wmma_f16_bn128` (prefill experts) | sm_70, sm_75 | prefill | `STRATA_INK_WMMA_BN128=0` |
+| `k_ink_moe_gu_dec_h` / `k_ink_moe_dn_dec_h` (decode experts) | sm_70, sm_75 | decode, drafted verify | `STRATA_INK_DMOE=0` |
+| `k_ink_screen_pass1_multiM_h` (LM-head screen) | sm_70 | decode, drafted verify | `STRATA_INK_SCREEN_H=0` |
+| `k_ink_gemv_multi_bf16_ps` / `_mlp` (verify GEMV) | sm_70 | drafted verify | `STRATA_INK_GEMV_PS=0`, `STRATA_INK_GEMV_MLP=0` |
+
+Every other card runs exactly what main runs (the check is per device). Only the Inkling engine changes: the Qwen and Hy4
+engines, the server and the app are main's.
+
+Why the drafted decode gains more: the kernels do not change what the drafter proposes or what is accepted (same numbers, same
+tokens). A drafted step verifies several tokens at once, which is where the new kernels gain the most, so each step is cheaper.
+
+## Our setup
+
+| | |
+| --- | --- |
+| GPU | Tesla V100-PCIE-32GB, stock clocks, driver 580 |
+| OS, toolchain | Ubuntu 24.04, CUDA 12.9, GCC 11.5 as the host compiler |
+| Model | [Inkling-2-Mini-SQv2-20.strata](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) + Vision-v2 |
+| Drafter | DFlash 2 ([incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2) `model.safetensors`, saved beside the pack as `dflash2.safetensors`) |
+| Server | Strata v0.2.23 `terminal/` (`python -m serve.server --engine strata`) |
+| Serving | 2 slots x 262,144 context, KV cache `k8v8`, DFlash 2 on, vision on |
+
+Also validated on a Tesla T4 (CUDA 13.0, GCC 13.3). AMD (HIP) builds are byte-identical to main's: the changed files are not
+compiled for HIP.
+
+## Build
+
+Needs CUDA 12 (CUDA 13 cannot build for Volta) and, for the speeds above, GCC 11 as the host compiler, like Strata's own release
+engine. A GCC 13 build had the same GPU kernel times but decoded about 3% slower on the V100.
+
+```bash
+git clone -b volta https://github.com/realugbun/Strata && cd Strata
+cmake -S engine -B build -DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_CUDA=ON -DSTRATA_BUILD_TESTS=OFF \
+  -DSTRATA_EXPERIMENTAL_SM60=ON -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_PORTABLE=ON -DSTRATA_Q6K_EXPERTS=ON \
+  -DCMAKE_CUDA_ARCHITECTURES=70-real \
+  -DCMAKE_C_COMPILER=gcc-11 -DCMAKE_CXX_COMPILER=g++-11 -DCMAKE_CUDA_HOST_COMPILER=g++-11
+cmake --build build --target strata-inkling -j
+# -> build/src/inkling2/strata-inkling
+```
+
+T4 / RTX 20: `-DCMAKE_CUDA_ARCHITECTURES=75`, without `-DSTRATA_EXPERIMENTAL_SM60=ON` (CUDA 13 works there).
+
+## Run
+
+The engine needs the CUDA 12 runtime libraries (`libcudart`, `libcublas`, `libcublasLt`): put your toolkit's `lib64` (or the
+folder of an installed Strata CUDA 12 Inkling engine) on `LD_LIBRARY_PATH`.
+
+**Benchmark** (the command behind the chart; put `dflash2.safetensors` beside the pack):
+
+```bash
+STRATA_INK_DFLASH2_FORCE=1 ./build/src/inkling2/strata-inkling --bench --native Inkling-2-Mini-SQv2-20.strata --prompt-len 8192 --gen 512
+# add --draft off (and drop the FORCE) for decode without the drafter
+```
+
+**Serve.** The Strata server starts whatever engine the run config's `exe` names. The easy way: set up Inkling 2 Mini with Strata as
+usual (it downloads the pack, the drafter and the tokenizer and writes a run config), then point that config's `exe` at the built
+`strata-inkling` (back the config up first: setup can rewrite the fields it owns). Ours, with paths shortened:
+
+```json
+{
+  "arch": "inkling2_loop",
+  "exe": "/opt/strata-volta/strata-inkling",
+  "args": ["--native", "/models/Inkling-2-Mini-SQv2-20.strata",
+           "--vision", "/models/Inkling-2-Mini-Vision-v2.strata",
+           "--max-context", "262144", "--parallel", "2", "--kv", "k8v8", "--draft", "auto"],
+  "model_name": "inkling-2-mini",
+  "tokenizer": "/models/tokenizer"
+}
+```
+
+We start the server by hand:
+
+```bash
+cd terminal
+STRATA_INK_DFLASH2_FORCE=1 LD_LIBRARY_PATH=/path/to/cuda-12/libs \
+  python -m serve.server --engine strata --config /path/to/config.json --host 0.0.0.0 --port 8080
+```
+
+`STRATA_INK_DFLASH2_FORCE=1` keeps DFlash 2 loaded where the engine's memory estimate would leave it out (on a 32 GB V100 it fits).
+
+## Check that it matches main
+
+- `ink_sm7x_parity` (CMake `-DSTRATA_INK_PARITY_SM7X=ON`, target `ink_sm7x_parity`) runs the new and old kernels on the same data
+  and compares every value: `PASS: 40 of 40 checks equal` on the V100 and the T4.
+- KLD against a build of main: `INK_DUMP_CHUNK=<c> strata-inkling --dump-ref ref.bin ...` with main, then `--kld-eval ref.bin`
+  with this build. Ours: KLD 0.000000, top-1 100%, chunks 2048 / 16 / 1, code and prose.
+- A card that holds part of the model in RAM picks a cold-expert lane with a timing probe at start, and the CPU lane rounds
+  differently by design. Compare such cards with `STRATA_INK_EXACT=1` on both builds.
+
+Numbers behind the chart: [docs/volta/prefill.tsv](docs/volta/prefill.tsv), [docs/volta/decode.tsv](docs/volta/decode.tsv)
+(every run, `strata-inkling --bench` output included). Full method and results: the PRs.
+
+**Not tested:** other Volta / Turing cards (Titan V, V100-SXM2, RTX 20, Quadro RTX), sm_72, multi-GPU and layer split, Windows,
+more than 2 slots.
+
+_AI-assisted: this work was prepared with AI assistance and reviewed by me. Every measurement was made on real hardware (Tesla
+V100-PCIE-32GB, Tesla T4) and can be reproduced with the commands given._
+
+---
+
+<sub>The upstream Strata README follows, unchanged.</sub>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="app/host/public/brand/strata-lockup-dark.svg">
