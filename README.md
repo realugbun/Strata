@@ -9,6 +9,25 @@ Strata main, and they are faster:
 
 ![Inkling 2 Mini on Strata, V100: prefill and decode, ours vs main](docs/volta/strata-volta-v100.png)
 
+**The full sweep behind the chart** (Tesla V100-PCIE-32GB, SQ-20, tok/s, `strata-inkling --bench`, main = `8db8753`):
+
+| Tokens | Prefill main | Prefill ours | Gain | Decode main | Decode ours | Gain | Drafted main | Drafted ours | Gain |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 512 | 1,569 | 1,991 | +27% | 56.0 | 64.4 | +15% | 89.8 | 120.3 | +34% |
+| 2K | 2,094 | 2,685 | +28% | 55.2 | 63.3 | +15% | 100.0 | 130.6 | +30% |
+| 4K | 2,024 | 2,558 | +26% | 54.8 | 62.7 | +15% | 121.2 | 153.3 | +26% |
+| 8K | 1,957 | 2,452 | +25% | 53.7 | 61.5 | +15% | 117.3 | 146.6 | +25% |
+| 16K | 1,857 | 2,290 | +23% | 51.9 | 59.3 | +14% | 77.9 | 99.8 | +28% |
+| 32K | 1,692 | 2,040 | +21% | 48.8 | 55.1 | +13% | 88.3 | 107.9 | +22% |
+| 64K | 1,406 | 1,648 | +17% | 43.8 | 49.0 | +12% | 61.4 | 73.9 | +20% |
+| 128K | 1,044 | 1,183 | +13% | 36.4 | 39.9 | +10% | 53.4 | 59.7 | +12% |
+
+- Tokens: the prompt length; decode runs at that context.
+- Prefill: `--gen 128`, DFlash 2 on, mean of 3 interleaved runs (2 at 64K, 1 at 128K).
+- Decode: `--gen 512`, `--draft off` (one token at a time), mean of 2 interleaved runs (1 at 128K).
+- Drafted: the same with DFlash 2 forced (`STRATA_INK_DFLASH2_FORCE=1`). It depends on the generated text, so it is not smooth in context; main and ours move together.
+- Every run: [docs/volta/prefill.tsv](docs/volta/prefill.tsv), [docs/volta/decode.tsv](docs/volta/decode.tsv).
+
 The kernels are proposed upstream: issue [#7516](https://github.com/Niko1221/Strata/issues/7516), PRs
 [#7517](https://github.com/Niko1221/Strata/pull/7517) (prefill) and [#7518](https://github.com/Niko1221/Strata/pull/7518) (decode).
 If they are merged, a normal Strata update gives you all of this and you can ignore this fork.
@@ -109,8 +128,7 @@ STRATA_INK_DFLASH2_FORCE=1 LD_LIBRARY_PATH=/path/to/cuda-12/libs \
 - A card that holds part of the model in RAM picks a cold-expert lane with a timing probe at start, and the CPU lane rounds
   differently by design. Compare such cards with `STRATA_INK_EXACT=1` on both builds.
 
-Numbers behind the chart: [docs/volta/prefill.tsv](docs/volta/prefill.tsv), [docs/volta/decode.tsv](docs/volta/decode.tsv)
-(every run, `strata-inkling --bench` output included). Full method and results: the PRs.
+Full method and results: the PRs.
 
 **Not tested:** other Volta / Turing cards (Titan V, V100-SXM2, RTX 20, Quadro RTX), sm_72, multi-GPU and layer split, Windows,
 more than 2 slots.
